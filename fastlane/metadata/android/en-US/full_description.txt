@@ -1,0 +1,32 @@
+<p>A Dynamic Island for Android: a black pill around your front camera that morphs smoothly to show what's happening on your phone — just like the iPhone.</p>
+
+<p><b>What shows in the island</b></p>
+<ul>
+<li><b>Music</b>: album art, animated waveform in the song's own color, play/pause/next, tap-to-seek. Tap the pill to play/pause instantly.</li>
+<li><b>Calls</b>: answer or decline from the island, live call timer (phone, WhatsApp, Telegram…).</li>
+<li><b>Notifications</b>: pop-up with action buttons and <b>quick reply</b> right from the island.</li>
+<li><b>Timers &amp; stopwatch</b>, <b>downloads/progress</b>, <b>navigation</b> (Google Maps, Waze, OsmAnd…).</li>
+<li><b>Charging</b>, full charge and low battery alerts.</li>
+<li><b>Bluetooth</b> headphones &amp; watches with battery level.</li>
+<li>Silent/vibrate, flashlight (turn it off from the island), camera/mic privacy dots, unlock animation.</li>
+</ul>
+
+<p><b>Make it yours</b></p>
+<ul>
+<li>Auto-fits your camera cutout, then fine-tune width, height, wings and position live.</li>
+<li>Island colors, glowing outline in the song color, corner roundness.</li>
+<li>App themes: System, Light, Dark, AMOLED black, Material You.</li>
+<li>Turn every feature on or off.</li>
+</ul>
+
+<p><b>Privacy first</b></p>
+<p>No internet permission at all, no ads, no tracking. Everything stays on your device.</p>
+
+<p><b>Why these permissions?</b></p>
+<ul>
+<li><b>Notification access</b>: to read music, calls, timers and notifications to show them in the island.</li>
+<li><b>Accessibility</b>: used only to draw the island above the status bar and notification shade. It does not read screen content.</li>
+<li><b>Display over other apps</b>: fallback drawing when Accessibility is off.</li>
+</ul>
+
+<p>Requires Android 15. Made in Egypt.</p>

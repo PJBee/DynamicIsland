@@ -1,0 +1,23 @@
+*.iml
+.gradle/
+build/
+local.properties
+.idea/
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+
+# مفتاح التوقيع — ممنوع يترفع
+keystore.properties
+*.jks
+*.keystore
+release/
+build_log.txt
+backup-original/
+
+# ملفات التشخيص (فيها معلومات عن الموبايل)
+*_log.txt
+logcat_full.txt
+package_info.txt
+app_*.txt

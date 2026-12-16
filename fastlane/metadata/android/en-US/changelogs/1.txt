@@ -1,0 +1,1 @@
+First release: music with album colors, calls, notifications with quick reply, timers, downloads, navigation, charging, Bluetooth, flashlight, privacy dots, themes and full size control.
