@@ -1,62 +1,84 @@
 # Dynamic Island for Android
 
+An iPhone-style **Dynamic Island** for Android 15 — a live pill around your front camera that shows music, calls, notifications, timers and more, with smooth spring animations.
+
 **⬇️ Download:** https://github.com/mohamed-senna/DynamicIsland/releases/latest
 
-> If Google Play Protect blocks the install (it blocks sideloaded apps that use notification access/accessibility), install it through **Obtainium** or **Droid-ify / F-Droid (IzzyOnDroid repo)**, or temporarily turn off *Play Store → Play Protect → Scan apps with Play Protect*, install, then turn it back on. The app has **no internet permission** — see [PRIVACY.md](PRIVACY.md).
+> **Install note:** Google Play Protect may block sideloaded apps that use notification access / accessibility. Install through **Obtainium** or **Droid-ify / F-Droid (IzzyOnDroid repo)**, or temporarily turn off *Play Store → Play Protect → Scan apps with Play Protect*, install, then turn it back on.
+> The app has **no internet permission** — see [PRIVACY.md](PRIVACY.md).
 
-> **للنشر:** شوف `STORES.md` (خطوات النشر المجاني) و`make_release.bat` (نسخة نشر موقّعة بضغطة).
-> **المطوّر:** محمد — مصر 🇪🇬 · رخصة MIT · `PRIVACY.md`
+## Features
 
-# الجزيرة الديناميكية (Dynamic Island) لأندرويد 15
-
-كبسولة سوداء فوق فتحة الكاميرا بتتمدد وتتصغر بأنيميشن زنبركي (زي iPhone)، وبتعرض:
-
-| النشاط | الكبسولة المصغّرة | المفتوحة |
+| Activity | Compact | Expanded |
 |---|---|---|
-| **إشعار** | أيقونة التطبيق + نقطة | أيقونة، اسم التطبيق، العنوان، النص (سطرين). ضغطة = يفتح الإشعار |
-| **موسيقى** | غلاف الأغنية + موجات متحركة | العنوان، الفنان، شريط تقدّم، سابق/تشغيل/إيقاف/تالي |
-| **مكالمة** | أيقونة تليفون + مؤقت المكالمة | الاسم + أزرار رد/رفض (أو إنهاء) من أزرار إشعار المكالمة نفسه |
-| **شحن** | ⚡ + نسبة البطارية | (مصغّرة فقط، 3.5 ثانية) |
+| **Music** | Album art + animated equalizer in the song's color | Title, artist, seekable progress bar, previous / play-pause / next |
+| **Calls** | Phone icon + call timer | Caller name + answer / decline / hang up |
+| **Notifications** | App icon + dot | App, title, text, action buttons and **quick reply** |
+| **Timers & stopwatch** | Live countdown | Full timer view |
+| **Downloads / progress** | Progress ring | Progress bar with percentage |
+| **Navigation** | Next turn | Direction and distance |
+| **Charging / low battery** | Battery level | Charging status |
+| **Bluetooth, ringer, flashlight, privacy dots** | Short status alerts | — |
 
-**الإيماءات:** ضغطة = فتح، ضغطة وهي مفتوحة = تنفيذ الإجراء، ضغطة مطوّلة = فتح/قفل، سحب لأعلى = إخفاء الإشعار، سحب لأسفل = فتح.
+- **Above everything** — draws over the status bar and notification shade.
+- **Album-art colors** — the island takes the color of the current song's cover.
+- **Tap to play/pause** music without expanding.
+- **Full size control** — fit the pill exactly to your camera cutout (auto-detect or manual).
+- **Styles & themes** — island background, glow, corner radius; app theme Light / Dark / AMOLED / Material You.
+- **13 languages** — English, Arabic, French, Spanish, German, Portuguese, Italian, Russian, Turkish, Indonesian, Hindi, Chinese, Japanese.
+- **Runs in the background** — survives clearing recents and restarts after reboot.
+- **Private** — no internet, no ads, no analytics, no tracking.
 
-## التشغيل
+## Setup
 
-1. افتح مجلد المشروع في **Android Studio** (Ladybug أو أحدث) واستنى الـ Gradle sync.
-   - من سطر الأوامر: `./gradlew assembleDebug` (الـ wrapper جاهز، Gradle 8.9).
-2. ثبّت على الجهاز وافتح التطبيق، وفعّل إذنين:
-   - **العرض فوق التطبيقات**
-   - **الوصول للإشعارات**
-3. **مهم على أندرويد 13+ لو ثبّته كملف APK (مش من المتجر):** لو خيار الوصول للإشعارات رمادي → معلومات التطبيق ← ⋮ ← «السماح بالإعدادات المقيّدة»، وبعدها فعّل الإذن. وظبط البطارية على «بدون قيود» عشان النظام ميقتلش الخدمة.
-4. جرّب من أزرار «تجربة» في آخر الشاشة (إشعار / موسيقى / مكالمة / شحن).
+1. Install the APK and open the app.
+2. Grant the permissions listed on the Home tab:
+   - **Notification access** — reads media, calls and notifications to show them in the island.
+   - **Accessibility** — used **only** to draw the island above the status bar. It does not read screen content.
+   - **Notifications**, **Battery: unrestricted**, and (optionally) **Nearby devices** for Bluetooth.
+3. **Android 13+ sideloaded APK:** if a permission is greyed out, open *App info → ⋮ → Allow restricted settings*, then grant it.
+4. **Xiaomi / HyperOS:** also enable **Autostart** (there's a shortcut card in the app).
+5. Try the demo buttons on the Home tab.
 
-الموضع بيتحدد **تلقائيًا من فتحة الكاميرا** (`DisplayCutout`). لو جهازك مفيهوش فتحة أو الموضع مش مظبوط، أوقف «الاكتشاف التلقائي» وظبط الإزاحة/الحجم بالسلايدرز (بيتطبّق لايف).
+## Build
 
-## البنية
+Requirements: JDK 17, Android SDK 35.
+
+```bash
+./gradlew assembleDebug        # debug build
+```
+
+Release (Windows): run `make_release.bat` — creates a signing key on first run and outputs `release/DynamicIsland-<version>.apk`.
+Keep `release.jks` and `keystore.properties` private and backed up; they are excluded from git.
+
+## Project structure
 
 ```
 app/src/main/java/com/mohamed/dynamicisland/
-├── IslandService.kt          NotificationListenerService: يستضيف الـ overlay، يقرا الإشعارات/المكالمات،
-│                             يراقب MediaSession، مستقبل الشحن، يحسب الموضع من فتحة الكاميرا
-├── IslandController.kt       المخّ: أولويات (مكالمة > إشعار/شحن > ميديا)، المؤقتات، الإيماءات
-├── IslandModel.kt            Island.Notification / Call / Media / Charging
-├── IslandUI.kt               واجهة Compose: الأنيميشن، المحتوى المصغّر والمفتوح، الأيقونات
-├── OverlayLifecycleOwner.kt  LifecycleOwner يدوي عشان Compose يشتغل داخل Service
-├── IslandSettings.kt         الإعدادات (Compose state + SharedPreferences)
-└── MainActivity.kt           شاشة الإعداد: الأذونات، المزايا، الموضع، التجربة
+├── IslandService.kt              NotificationListenerService: media, calls, notifications, timers, progress
+├── IslandAccessibilityService.kt Hosts the island window above the status bar
+├── IslandWindow.kt               Overlay window, camera-cutout geometry, fullscreen detection
+├── IslandHub.kt                  Shared controller between the services
+├── IslandController.kt           Priorities, timers, gestures, actions, quick reply
+├── IslandModel.kt                Island types (Media, Call, Notification, Timer, ...)
+├── IslandUI.kt                   Compose UI and animations
+├── SystemWatchers.kt             Battery, Bluetooth, ringer, torch, camera/mic privacy
+├── KeepAliveService.kt           Foreground service + boot receiver
+├── IslandSettings.kt             Settings (Compose state + SharedPreferences)
+├── AppTheme.kt                   App themes and accents
+├── DevInfo.kt                    Developer links
+└── MainActivity.kt               Home, Features, Style, About tabs
 ```
 
-## ملاحظات أندرويد 15 (API 35)
+## Requirements
 
-- `targetSdk = 35` و `minSdk = 35`. لو عايز تدعم إصدارات أقدم (لحد 31 كحد أدنى): خفّض `minSdk` واحمِ كام استدعاء بـ `Build.VERSION.SDK_INT`: `setPendingIntentBackgroundActivityStartMode` (34)، و`getParcelable(key, Class)` و`registerReceiver(..., flags)` (33).
-- **فتح التطبيقات من الإشعار:** أندرويد 14+ بيمنع `PendingIntent` يفتح Activity من الخلفية إلا لو المُرسِل وافق، فـ `IslandController.fire()` بتستخدم `MODE_BACKGROUND_ACTIVITY_START_ALLOWED`.
-- **إشعارات الـ OTP:** أندرويد 15 بيخفي محتوى إشعارات أكواد التحقق عن تطبيقات الاستماع للإشعارات، فهتظهر في الجزيرة بدون الكود.
-- النافذة = حجم الجزيرة بالظبط (بتتغير مع الأنيميشن)، فاللمس برّاها بيوصل للتطبيق اللي تحتها.
-- الجزيرة بتختفي في الوضع الأفقي، ومبتظهرش فوق شاشة القفل (قيد من نظام `TYPE_APPLICATION_OVERLAY`).
-- `QUERY_ALL_PACKAGES` مستخدمة عشان أيقونة/اسم التطبيق صاحب الإشعار — ده كويس لتطبيق شخصي بس مرفوض في Google Play.
+- Android 15 (API 35)
+- A device with a front camera cutout works best (manual positioning available otherwise)
 
-## أفكار للتطوير
+## Developer
 
-- قائمة تطبيقات مستثناة (blocklist) من الإشعارات.
-- تأثير توهّج (glow) بلون غلاف الأغنية، وإيماءة سحب للتنقل بين نشاطين في نفس الوقت (زي iPhone).
-- مؤقت / ستوب ووتش / توجيه خرائط كأنشطة إضافية (live activities) من خلال نوع `Island` جديد.
+**Mohamed Senna** — Egypt 🇪🇬
+
+## License
+
+[MIT](LICENSE)
