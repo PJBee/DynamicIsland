@@ -7,10 +7,10 @@ package com.mohamed.dynamicisland
  */
 object DevInfo {
     const val EMAIL = ""      // مثال: "you@example.com"
-    const val GITHUB = "https://github.com/mohamedsenna-dev/DynamicIsland"
+    const val GITHUB = "https://github.com/mohamed-senna/DynamicIsland"
     const val TELEGRAM = ""   // مثال: "https://t.me/your_name"
     const val WEBSITE = ""    // مثال: "https://your-site.com"
 
     /** رابط صفحة التحميل اللي بيتبعت لما حد يدوس «شارك التطبيق». */
-    const val DOWNLOAD_URL = "https://github.com/mohamedsenna-dev/DynamicIsland/releases/latest"
+    const val DOWNLOAD_URL = "https://github.com/mohamed-senna/DynamicIsland/releases/latest"
 }

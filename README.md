@@ -1,6 +1,6 @@
 # Dynamic Island for Android
 
-**⬇️ Download:** https://github.com/mohamedsenna-dev/DynamicIsland/releases/latest
+**⬇️ Download:** https://github.com/mohamed-senna/DynamicIsland/releases/latest
 
 > If Google Play Protect blocks the install (it blocks sideloaded apps that use notification access/accessibility), install it through **Obtainium** or **Droid-ify / F-Droid (IzzyOnDroid repo)**, or temporarily turn off *Play Store → Play Protect → Scan apps with Play Protect*, install, then turn it back on. The app has **no internet permission** — see [PRIVACY.md](PRIVACY.md).
 
