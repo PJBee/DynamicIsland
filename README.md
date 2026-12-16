@@ -4,6 +4,13 @@ An iPhone-style **Dynamic Island** for Android 15 — a live pill around your fr
 
 **⬇️ Download:** https://github.com/mohamed-senna/DynamicIsland/releases/latest
 
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg" width="200">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg" width="200">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg" width="200">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.jpg" width="200">
+</p>
+
 > **Install note:** Google Play Protect may block sideloaded apps that use notification access / accessibility. Install through **Obtainium** or **Droid-ify / F-Droid (IzzyOnDroid repo)**, or temporarily turn off *Play Store → Play Protect → Scan apps with Play Protect*, install, then turn it back on.
 > The app has **no internet permission** — see [PRIVACY.md](PRIVACY.md).
 
