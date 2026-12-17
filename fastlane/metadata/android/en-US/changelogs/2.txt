@@ -1,0 +1,4 @@
+- Music bars can now follow the real sound (optional, needs the audio permission; nothing is recorded)
+- Smoother, more natural bar animation
+- Excluded apps: choose apps that never appear in the island
+- Smart notifications: no more duplicates with the system pop-ups

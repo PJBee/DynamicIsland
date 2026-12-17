@@ -40,6 +40,26 @@ object IslandSettings {
     var hideFullscreen by mutableStateOf(true)
     var notifSeconds by mutableIntStateOf(5)
 
+    // ---- الموسيقى
+    /** الأعمدة بتتحرك مع الصوت الحقيقي (محتاج إذن الصوت). */
+    var realVisualizer by mutableStateOf(false)
+
+    // ---- الإشعارات
+    const val NOTIF_SMART = 0
+    const val NOTIF_ISLAND = 1
+    /** 0 = ذكي (بدون تكرار مع النوافذ المنبثقة)، 1 = كل الإشعارات في الجزيرة. */
+    var notifMode by mutableIntStateOf(NOTIF_SMART)
+
+    /** تطبيقات مستثناة: مش بتظهر في الجزيرة خالص. */
+    var excludedApps by mutableStateOf<Set<String>>(emptySet())
+
+    fun isExcluded(pkg: String): Boolean = pkg in excludedApps
+
+    fun setExcluded(pkg: String, excluded: Boolean) {
+        excludedApps = if (excluded) excludedApps + pkg else excludedApps - pkg
+        save()
+    }
+
     // ---- الموضع والحجم
     var autoDetect by mutableStateOf(true)
     var offsetX by mutableFloatStateOf(0f)
@@ -92,6 +112,9 @@ object IslandSettings {
         accentFromArt = p.getBoolean("accentFromArt", true)
         hideFullscreen = p.getBoolean("hideFullscreen", true)
         notifSeconds = p.getInt("notifSeconds", 5)
+        realVisualizer = p.getBoolean("realVisualizer", false)
+        notifMode = p.getInt("notifMode", NOTIF_SMART)
+        excludedApps = p.getStringSet("excludedApps", emptySet())?.toSet() ?: emptySet()
         autoDetect = p.getBoolean("autoDetect", true)
         offsetX = p.getFloat("offsetX", 0f)
         offsetY = p.getFloat("offsetY", 0f)
@@ -130,6 +153,9 @@ object IslandSettings {
             ?.putBoolean("accentFromArt", accentFromArt)
             ?.putBoolean("hideFullscreen", hideFullscreen)
             ?.putInt("notifSeconds", notifSeconds)
+            ?.putBoolean("realVisualizer", realVisualizer)
+            ?.putInt("notifMode", notifMode)
+            ?.putStringSet("excludedApps", HashSet(excludedApps))
             ?.putBoolean("autoDetect", autoDetect)
             ?.putFloat("offsetX", offsetX)
             ?.putFloat("offsetY", offsetY)

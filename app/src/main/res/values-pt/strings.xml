@@ -132,4 +132,20 @@
     <string name="perm_autostart">Inicialização automática (Xiaomi)</string>
     <string name="perm_autostart_desc">Ative a inicialização automática para o app continuar depois de limpar os recentes</string>
     <string name="open_btn">Abrir</string>
+    <!-- 1.1 -->
+    <string name="f_real_eq">As barras seguem o som real</string>
+    <string name="f_real_eq_desc">As barras de música seguem o ritmo real. Precisa da permissão de áudio; nada é gravado ou salvo.</string>
+    <string name="eq_perm_denied">Permissão negada. As barras manterão a animação normal.</string>
+    <string name="section_notif_mode">Notificações</string>
+    <string name="nm_smart">Inteligente (sem duplicadas)</string>
+    <string name="nm_smart_desc">Notificações que o sistema já mostra como pop-up não aparecem de novo na ilha.</string>
+    <string name="nm_island">Somente a ilha</string>
+    <string name="nm_island_desc">Todas as notificações aparecem na ilha. Desative os pop-ups do sistema para não aparecerem duas vezes.</string>
+    <string name="open_popup_settings">Desativar pop-ups do sistema</string>
+    <string name="excluded_apps">Apps excluídos</string>
+    <string name="excluded_apps_desc">Apps que nunca aparecerão na ilha</string>
+    <string name="excluded_count" formatted="true">%1$d apps excluídos</string>
+    <string name="search_apps">Pesquisar apps</string>
+    <string name="done">Concluído</string>
+    <string name="loading">Carregando…</string>
 </resources>

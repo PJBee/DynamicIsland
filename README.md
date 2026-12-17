@@ -21,7 +21,7 @@ An iPhone-style **Dynamic Island** for Android 15 — a live pill around your fr
 
 | Activity | Compact | Expanded |
 |---|---|---|
-| **Music** | Album art + animated equalizer in the song's color | Title, artist, seekable progress bar, previous / play-pause / next |
+| **Music** | Album art + equalizer in the song's color (optionally moving with the real sound) | Title, artist, seekable progress bar, previous / play-pause / next |
 | **Calls** | Phone icon + call timer | Caller name + answer / decline / hang up |
 | **Notifications** | App icon + dot | App, title, text, action buttons and **quick reply** |
 | **Timers & stopwatch** | Live countdown | Full timer view |
@@ -33,6 +33,8 @@ An iPhone-style **Dynamic Island** for Android 15 — a live pill around your fr
 - **Above everything** — draws over the status bar and notification shade.
 - **Album-art colors** — the island takes the color of the current song's cover.
 - **Tap to play/pause** music without expanding.
+- **Excluded apps** — pick apps that never show in the island.
+- **Smart notifications** — no duplicates with the system pop-ups.
 - **Full size control** — fit the pill exactly to your camera cutout (auto-detect or manual).
 - **Styles & themes** — island background, glow, corner radius; app theme Light / Dark / AMOLED / Material You.
 - **13 languages** — English, Arabic, French, Spanish, German, Portuguese, Italian, Russian, Turkish, Indonesian, Hindi, Chinese, Japanese.
@@ -45,7 +47,7 @@ An iPhone-style **Dynamic Island** for Android 15 — a live pill around your fr
 2. Grant the permissions listed on the Home tab:
    - **Notification access** — reads media, calls and notifications to show them in the island.
    - **Accessibility** — used **only** to draw the island above the status bar. It does not read screen content.
-   - **Notifications**, **Battery: unrestricted**, and (optionally) **Nearby devices** for Bluetooth.
+   - **Notifications**, **Battery: unrestricted**, and (optionally) **Nearby devices** for Bluetooth and **Microphone** for real-sound music bars (nothing is recorded).
 3. **Android 13+ sideloaded APK:** if a permission is greyed out, open *App info → ⋮ → Allow restricted settings*, then grant it.
 4. **Xiaomi / HyperOS:** also enable **Autostart** (there's a shortcut card in the app).
 5. Try the demo buttons on the Home tab.
@@ -72,6 +74,7 @@ app/src/main/java/com/mohamed/dynamicisland/
 ├── IslandController.kt           Priorities, timers, gestures, actions, quick reply
 ├── IslandModel.kt                Island types (Media, Call, Notification, Timer, ...)
 ├── IslandUI.kt                   Compose UI and animations
+├── AudioVisualizer.kt            Optional real-sound music bars (Android Visualizer)
 ├── SystemWatchers.kt             Battery, Bluetooth, ringer, torch, camera/mic privacy
 ├── KeepAliveService.kt           Foreground service + boot receiver
 ├── IslandSettings.kt             Settings (Compose state + SharedPreferences)

@@ -169,6 +169,8 @@ class IslandService : NotificationListenerService() {
                     IslandSettings.showMedia,
                     IslandSettings.accentFromArt,
                     IslandSettings.showPrivacy,
+                    IslandSettings.realVisualizer,
+                    IslandSettings.excludedApps,
                 )
             }.collect {
                 refreshMedia()
@@ -190,6 +192,7 @@ class IslandService : NotificationListenerService() {
         sessions = emptyList()
         settingsJob?.cancel()
         controller.updateMedia(null)
+        AudioVisualizer.stop()
     }
 
     // ---------------------------------------------------------------- media
@@ -213,10 +216,13 @@ class IslandService : NotificationListenerService() {
     private fun refreshMedia() {
         if (!IslandSettings.showMedia) {
             controller.updateMedia(null)
+            AudioVisualizer.stop()
             return
         }
-        val c = sessions.firstOrNull { isPlaying(it.playbackState) && it.metadata != null }
-            ?: sessions.firstOrNull { it.playbackState?.state == PlaybackState.STATE_PAUSED && it.metadata != null }
+        val allowed = sessions.filter { !IslandSettings.isExcluded(it.packageName) }
+        val c = allowed.firstOrNull { isPlaying(it.playbackState) && it.metadata != null }
+            ?: allowed.firstOrNull { it.playbackState?.state == PlaybackState.STATE_PAUSED && it.metadata != null }
+        AudioVisualizer.sync(this, c != null && isPlaying(c.playbackState))
         if (c == null) {
             controller.updateMedia(null)
             return
@@ -342,6 +348,10 @@ class IslandService : NotificationListenerService() {
     /** مؤقت / تحميل / ملاحة. بيرجّع true لو الإشعار اتعرض كنشاط مستمر. */
     private fun handleOngoing(sbn: StatusBarNotification): Boolean {
         if (sbn.packageName == packageName) return false
+        if (IslandSettings.isExcluded(sbn.packageName)) {
+            controller.removeOngoing(sbn.key)
+            return false
+        }
         val n = sbn.notification
         val ex = n.extras
         if (n.category == Notification.CATEGORY_CALL) return false
@@ -403,6 +413,7 @@ class IslandService : NotificationListenerService() {
 
     private fun handlePosted(sbn: StatusBarNotification) {
         if (sbn.packageName == packageName) return
+        if (IslandSettings.isExcluded(sbn.packageName)) return
         val n = sbn.notification
 
         // إشعار مشغّل موسيقى: خد منه الغلاف (أغلب التطبيقات بتحطه هنا حتى لو مش في الـ MediaSession)
@@ -434,6 +445,11 @@ class IslandService : NotificationListenerService() {
         val rank = NotificationListenerService.Ranking()
         if (currentRanking.getRanking(sbn.key, rank)) {
             if (rank.importance < NotificationManager.IMPORTANCE_DEFAULT || !rank.matchesInterruptionFilter()) return
+            // الوضع الذكي: الإشعارات المهمة النظام بيعرضها كنافذة منبثقة فوق الشاشة —
+            // منعرضهاش في الجزيرة كمان عشان متظهرش مرتين
+            if (IslandSettings.notifMode == IslandSettings.NOTIF_SMART &&
+                rank.importance >= NotificationManager.IMPORTANCE_HIGH
+            ) return
         }
 
         val ex = n.extras

@@ -14,8 +14,8 @@ android {
         applicationId = "com.mohamed.dynamicisland"
         minSdk = 35          // Android 15 فقط (لتخفيضها: أنزلها لـ 31 وراجع ActivityOptions في IslandController)
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
     }
 
     // مفتاح التوقيع: بيتعمل مرة واحدة بـ make_release.bat ويتحفظ في keystore.properties (مش بيترفع على GitHub)

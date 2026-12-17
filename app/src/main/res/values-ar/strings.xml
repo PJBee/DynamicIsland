@@ -132,4 +132,20 @@
     <string name="perm_autostart">التشغيل التلقائي (شاومي)</string>
     <string name="perm_autostart_desc">فعّل التشغيل التلقائي للتطبيق عشان يفضل شغال بعد ما تمسح التطبيقات الأخيرة</string>
     <string name="open_btn">افتح</string>
+    <!-- 1.1 -->
+    <string name="f_real_eq">الأعمدة تتحرك مع الصوت الحقيقي</string>
+    <string name="f_real_eq_desc">أعمدة الموسيقى تتبع الإيقاع الفعلي. تحتاج إذن الصوت، ولا يتم تسجيل أو حفظ أي شيء.</string>
+    <string name="eq_perm_denied">تم رفض الإذن. ستبقى الأعمدة بالحركة العادية.</string>
+    <string name="section_notif_mode">الإشعارات</string>
+    <string name="nm_smart">ذكي (بدون تكرار)</string>
+    <string name="nm_smart_desc">الإشعارات التي يعرضها النظام كنافذة منبثقة لن تظهر مرة أخرى في الجزيرة.</string>
+    <string name="nm_island">الجزيرة فقط</string>
+    <string name="nm_island_desc">كل الإشعارات تظهر في الجزيرة. أوقف النوافذ المنبثقة للنظام حتى لا تظهر مرتين.</string>
+    <string name="open_popup_settings">إيقاف نوافذ النظام المنبثقة</string>
+    <string name="excluded_apps">التطبيقات المستثناة</string>
+    <string name="excluded_apps_desc">تطبيقات لن تظهر في الجزيرة أبدًا</string>
+    <string name="excluded_count" formatted="true">%1$d تطبيقات مستثناة</string>
+    <string name="search_apps">ابحث عن تطبيق</string>
+    <string name="done">تم</string>
+    <string name="loading">جارٍ التحميل…</string>
 </resources>

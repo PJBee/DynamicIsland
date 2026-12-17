@@ -132,4 +132,20 @@
     <string name="perm_autostart">Otomatik başlatma (Xiaomi)</string>
     <string name="perm_autostart_desc">Son uygulamaları temizledikten sonra da çalışması için otomatik başlatmayı açın</string>
     <string name="open_btn">Aç</string>
+    <!-- 1.1 -->
+    <string name="f_real_eq">Çubuklar gerçek sesle hareket eder</string>
+    <string name="f_real_eq_desc">Müzik çubukları gerçek ritmi takip eder. Ses izni gerekir; hiçbir şey kaydedilmez veya saklanmaz.</string>
+    <string name="eq_perm_denied">İzin reddedildi. Çubuklar normal animasyonla devam edecek.</string>
+    <string name="section_notif_mode">Bildirimler</string>
+    <string name="nm_smart">Akıllı (tekrarsız)</string>
+    <string name="nm_smart_desc">Sistemin zaten açılır pencere olarak gösterdiği bildirimler adada tekrar gösterilmez.</string>
+    <string name="nm_island">Yalnızca ada</string>
+    <string name="nm_island_desc">Tüm bildirimler adada görünür. İki kez görünmemeleri için sistemin açılır pencerelerini kapatın.</string>
+    <string name="open_popup_settings">Sistem açılır pencerelerini kapat</string>
+    <string name="excluded_apps">Hariç tutulan uygulamalar</string>
+    <string name="excluded_apps_desc">Adada asla görünmeyecek uygulamalar</string>
+    <string name="excluded_count" formatted="true">%1$d uygulama hariç tutuldu</string>
+    <string name="search_apps">Uygulama ara</string>
+    <string name="done">Tamam</string>
+    <string name="loading">Yükleniyor…</string>
 </resources>

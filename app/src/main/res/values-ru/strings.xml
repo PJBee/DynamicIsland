@@ -132,4 +132,20 @@
     <string name="perm_autostart">Автозапуск (Xiaomi)</string>
     <string name="perm_autostart_desc">Включите автозапуск, чтобы приложение работало после очистки недавних</string>
     <string name="open_btn">Открыть</string>
+    <!-- 1.1 -->
+    <string name="f_real_eq">Полоски двигаются под реальный звук</string>
+    <string name="f_real_eq_desc">Полоски музыки следуют настоящему ритму. Нужно разрешение на аудио; ничего не записывается и не сохраняется.</string>
+    <string name="eq_perm_denied">Разрешение отклонено. Полоски сохранят обычную анимацию.</string>
+    <string name="section_notif_mode">Уведомления</string>
+    <string name="nm_smart">Умный (без повторов)</string>
+    <string name="nm_smart_desc">Уведомления, которые система уже показывает всплывающим окном, не повторяются на острове.</string>
+    <string name="nm_island">Только остров</string>
+    <string name="nm_island_desc">Все уведомления показываются на острове. Отключите всплывающие окна системы, чтобы они не появлялись дважды.</string>
+    <string name="open_popup_settings">Отключить всплывающие окна системы</string>
+    <string name="excluded_apps">Исключённые приложения</string>
+    <string name="excluded_apps_desc">Приложения, которые никогда не появятся на острове</string>
+    <string name="excluded_count" formatted="true">Исключено приложений: %1$d</string>
+    <string name="search_apps">Поиск приложений</string>
+    <string name="done">Готово</string>
+    <string name="loading">Загрузка…</string>
 </resources>

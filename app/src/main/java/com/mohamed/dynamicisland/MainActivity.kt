@@ -75,6 +75,25 @@ import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.filled.Block
+import androidx.compose.material.icons.filled.Equalizer
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.PictureInPicture
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.core.graphics.drawable.toBitmap
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -487,6 +506,79 @@ private fun FeaturesTab() {
         ToggleRow(Icons.Filled.Download, stringResource(R.string.f_progress), IslandSettings.showProgress) { IslandSettings.showProgress = it }
         ToggleRow(Icons.Filled.Navigation, stringResource(R.string.f_nav), IslandSettings.showNav) { IslandSettings.showNav = it }
     }
+
+    // ---- الموسيقى: أعمدة متناغمة مع الصوت الحقيقي
+    val ctx = LocalContext.current
+    val audioPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        IslandSettings.realVisualizer = ok
+        IslandSettings.save()
+        if (!ok) Toast.makeText(ctx, ctx.getString(R.string.eq_perm_denied), Toast.LENGTH_LONG).show()
+    }
+    SectionCard {
+        ToggleDescRow(
+            Icons.Filled.Equalizer,
+            stringResource(R.string.f_real_eq),
+            stringResource(R.string.f_real_eq_desc),
+            IslandSettings.realVisualizer,
+        ) { on ->
+            if (on && !AudioVisualizer.hasPermission(ctx)) {
+                audioPerm.launch(Manifest.permission.RECORD_AUDIO)
+            } else {
+                IslandSettings.realVisualizer = on
+                IslandSettings.save()
+            }
+        }
+    }
+
+    // ---- الإشعارات: منع التكرار + التطبيقات المستثناة
+    SectionTitle(stringResource(R.string.section_notif_mode))
+    SectionCard {
+        ModeRow(
+            stringResource(R.string.nm_smart),
+            stringResource(R.string.nm_smart_desc),
+            IslandSettings.notifMode == IslandSettings.NOTIF_SMART,
+        ) { IslandSettings.notifMode = IslandSettings.NOTIF_SMART; IslandSettings.save() }
+        ModeRow(
+            stringResource(R.string.nm_island),
+            stringResource(R.string.nm_island_desc),
+            IslandSettings.notifMode == IslandSettings.NOTIF_ISLAND,
+        ) { IslandSettings.notifMode = IslandSettings.NOTIF_ISLAND; IslandSettings.save() }
+        if (IslandSettings.notifMode == IslandSettings.NOTIF_ISLAND) {
+            OutlinedButton(
+                onClick = { openPopupSettings(ctx) },
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 10.dp),
+            ) {
+                Icon(Icons.Filled.PictureInPicture, null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.open_popup_settings))
+            }
+        }
+    }
+    var showExcluded by remember { mutableStateOf(false) }
+    SectionCard {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clickable { showExcluded = true }
+                .padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IconBubble(Icons.Filled.Block)
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.excluded_apps), fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                Text(
+                    if (IslandSettings.excludedApps.isEmpty()) stringResource(R.string.excluded_apps_desc)
+                    else stringResource(R.string.excluded_count, IslandSettings.excludedApps.size),
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Icon(Icons.Filled.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+    if (showExcluded) ExcludedAppsDialog { showExcluded = false }
+
     SectionTitle(stringResource(R.string.section_system))
     SectionCard {
         ToggleRow(Icons.Filled.BatteryChargingFull, stringResource(R.string.f_charging), IslandSettings.showCharging) { IslandSettings.showCharging = it }
@@ -951,6 +1043,156 @@ private fun LinkRow(icon: ImageVector, title: String, value: String, onClick: ()
         Column(Modifier.weight(1f)) {
             Text(title, fontSize = 14.sp, fontWeight = FontWeight.Medium)
             Text(value, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+        }
+    }
+}
+
+// ================================================================ new in 1.1
+
+private fun openPopupSettings(ctx: Context) {
+    val tries = listOf(
+        Intent("android.settings.NOTIFICATION_SETTINGS"),
+        Intent(Settings.ACTION_SETTINGS),
+    )
+    for (i in tries) {
+        if (runCatching { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess) return
+    }
+}
+
+@Composable
+private fun ToggleDescRow(icon: ImageVector, label: String, desc: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clickable { onChange(!checked) }
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        IconBubble(icon)
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(label, fontSize = 14.sp)
+            Text(desc, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Spacer(Modifier.width(8.dp))
+        Switch(checked = checked, onCheckedChange = onChange)
+    }
+}
+
+@Composable
+private fun ModeRow(title: String, desc: String, selected: Boolean, onClick: () -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(horizontal = 8.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RadioButton(selected = selected, onClick = onClick)
+        Column(Modifier.weight(1f)) {
+            Text(title, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+            Text(desc, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+private class AppEntry(val pkg: String, val label: String, val icon: ImageBitmap?)
+
+@Composable
+private fun ExcludedAppsDialog(onDismiss: () -> Unit) {
+    val ctx = LocalContext.current
+    val apps by produceState<List<AppEntry>?>(null) {
+        value = withContext(Dispatchers.IO) {
+            val pm = ctx.packageManager
+            val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+            pm.queryIntentActivities(launcher, 0)
+                .map { it.activityInfo.packageName }
+                .distinct()
+                .filter { it != ctx.packageName }
+                .mapNotNull { pkg ->
+                    runCatching {
+                        val ai = pm.getApplicationInfo(pkg, 0)
+                        AppEntry(
+                            pkg,
+                            pm.getApplicationLabel(ai).toString(),
+                            runCatching { pm.getApplicationIcon(ai).toBitmap(72, 72).asImageBitmap() }.getOrNull(),
+                        )
+                    }.getOrNull()
+                }
+                .sortedBy { it.label.lowercase() }
+        }
+    }
+    var query by remember { mutableStateOf("") }
+
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+            Column(Modifier.fillMaxSize().padding(top = 24.dp)) {
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        stringResource(R.string.excluded_apps),
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.weight(1f),
+                    )
+                    TextButton(onClick = onDismiss) { Text(stringResource(R.string.done)) }
+                }
+                Text(
+                    stringResource(R.string.excluded_apps_desc),
+                    fontSize = 13.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                )
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    singleLine = true,
+                    leadingIcon = { Icon(Icons.Filled.Search, null) },
+                    placeholder = { Text(stringResource(R.string.search_apps)) },
+                    modifier = Modifier.fillMaxWidth().padding(16.dp),
+                    shape = RoundedCornerShape(16.dp),
+                )
+                val list = apps
+                if (list == null) {
+                    Text(
+                        stringResource(R.string.loading),
+                        modifier = Modifier.padding(16.dp),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                } else {
+                    val q = query.trim().lowercase()
+                    // المستثناة فوق، والباقي بالترتيب الأبجدي
+                    val shown = list
+                        .filter { q.isEmpty() || it.label.lowercase().contains(q) || it.pkg.contains(q) }
+                        .sortedByDescending { IslandSettings.isExcluded(it.pkg) }
+                    LazyColumn(Modifier.fillMaxSize()) {
+                        items(shown, key = { it.pkg }) { app ->
+                            val checked = IslandSettings.isExcluded(app.pkg)
+                            Row(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .clickable { IslandSettings.setExcluded(app.pkg, !checked) }
+                                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                if (app.icon != null) {
+                                    Image(app.icon, null, Modifier.size(36.dp))
+                                } else {
+                                    Box(Modifier.size(36.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceVariant))
+                                }
+                                Spacer(Modifier.width(14.dp))
+                                Column(Modifier.weight(1f)) {
+                                    Text(app.label, fontSize = 15.sp, maxLines = 1)
+                                    Text(app.pkg, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                                }
+                                Checkbox(checked = checked, onCheckedChange = { IslandSettings.setExcluded(app.pkg, it) })
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }

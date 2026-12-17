@@ -132,4 +132,20 @@
     <string name="perm_autostart">Mulai otomatis (Xiaomi)</string>
     <string name="perm_autostart_desc">Aktifkan mulai otomatis agar aplikasi tetap berjalan setelah aplikasi terbaru dibersihkan</string>
     <string name="open_btn">Buka</string>
+    <!-- 1.1 -->
+    <string name="f_real_eq">Bar bergerak mengikuti suara asli</string>
+    <string name="f_real_eq_desc">Bar musik mengikuti ketukan yang sebenarnya. Perlu izin audio; tidak ada yang direkam atau disimpan.</string>
+    <string name="eq_perm_denied">Izin ditolak. Bar akan tetap memakai animasi biasa.</string>
+    <string name="section_notif_mode">Notifikasi</string>
+    <string name="nm_smart">Pintar (tanpa duplikat)</string>
+    <string name="nm_smart_desc">Notifikasi yang sudah ditampilkan sistem sebagai pop-up tidak ditampilkan lagi di pulau.</string>
+    <string name="nm_island">Hanya pulau</string>
+    <string name="nm_island_desc">Semua notifikasi muncul di pulau. Matikan pop-up sistem agar tidak muncul dua kali.</string>
+    <string name="open_popup_settings">Matikan pop-up sistem</string>
+    <string name="excluded_apps">Aplikasi yang dikecualikan</string>
+    <string name="excluded_apps_desc">Aplikasi yang tidak akan pernah muncul di pulau</string>
+    <string name="excluded_count" formatted="true">%1$d aplikasi dikecualikan</string>
+    <string name="search_apps">Cari aplikasi</string>
+    <string name="done">Selesai</string>
+    <string name="loading">Memuat…</string>
 </resources>

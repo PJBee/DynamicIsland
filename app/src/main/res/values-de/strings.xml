@@ -132,4 +132,20 @@
     <string name="perm_autostart">Autostart (Xiaomi)</string>
     <string name="perm_autostart_desc">Autostart für die App aktivieren, damit sie nach dem Leeren der letzten Apps weiterläuft</string>
     <string name="open_btn">Öffnen</string>
+    <!-- 1.1 -->
+    <string name="f_real_eq">Balken folgen dem echten Ton</string>
+    <string name="f_real_eq_desc">Die Musikbalken folgen dem tatsächlichen Rhythmus. Benötigt die Audio-Berechtigung; nichts wird aufgenommen oder gespeichert.</string>
+    <string name="eq_perm_denied">Berechtigung verweigert. Die Balken behalten die normale Animation.</string>
+    <string name="section_notif_mode">Benachrichtigungen</string>
+    <string name="nm_smart">Intelligent (ohne Doppelte)</string>
+    <string name="nm_smart_desc">Benachrichtigungen, die das System bereits als Pop-up zeigt, erscheinen nicht noch einmal in der Insel.</string>
+    <string name="nm_island">Nur Insel</string>
+    <string name="nm_island_desc">Alle Benachrichtigungen erscheinen in der Insel. Schalte die System-Pop-ups aus, damit sie nicht doppelt erscheinen.</string>
+    <string name="open_popup_settings">System-Pop-ups ausschalten</string>
+    <string name="excluded_apps">Ausgeschlossene Apps</string>
+    <string name="excluded_apps_desc">Apps, die nie in der Insel erscheinen</string>
+    <string name="excluded_count" formatted="true">%1$d Apps ausgeschlossen</string>
+    <string name="search_apps">Apps suchen</string>
+    <string name="done">Fertig</string>
+    <string name="loading">Wird geladen…</string>
 </resources>

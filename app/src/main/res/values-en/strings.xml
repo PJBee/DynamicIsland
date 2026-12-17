@@ -132,4 +132,20 @@
     <string name="perm_autostart">Autostart (Xiaomi)</string>
     <string name="perm_autostart_desc">Turn on Autostart for the app so it keeps running after you clear recents</string>
     <string name="open_btn">Open</string>
+    <!-- 1.1 -->
+    <string name="f_real_eq">Bars move with the real sound</string>
+    <string name="f_real_eq_desc">The music bars follow the actual beat. Needs the audio permission; nothing is recorded or saved.</string>
+    <string name="eq_perm_denied">Permission denied. The bars will keep the normal animation.</string>
+    <string name="section_notif_mode">Notifications</string>
+    <string name="nm_smart">Smart (no duplicates)</string>
+    <string name="nm_smart_desc">Notifications the system already pops up are not shown again in the island.</string>
+    <string name="nm_island">Island only</string>
+    <string name="nm_island_desc">Every notification appears in the island. Turn off the system pop-ups so they don\'t appear twice.</string>
+    <string name="open_popup_settings">Turn off system pop-ups</string>
+    <string name="excluded_apps">Excluded apps</string>
+    <string name="excluded_apps_desc">Apps that will never appear in the island</string>
+    <string name="excluded_count" formatted="true">%1$d apps excluded</string>
+    <string name="search_apps">Search apps</string>
+    <string name="done">Done</string>
+    <string name="loading">Loading…</string>
 </resources>

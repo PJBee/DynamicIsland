@@ -132,4 +132,20 @@
     <string name="perm_autostart">自動起動（Xiaomi）</string>
     <string name="perm_autostart_desc">履歴をクリアしても動き続けるよう、アプリの自動起動をオンにしてください</string>
     <string name="open_btn">開く</string>
+    <!-- 1.1 -->
+    <string name="f_real_eq">バーが実際の音に合わせて動く</string>
+    <string name="f_real_eq_desc">音楽のバーが実際のビートに合わせて動きます。オーディオ権限が必要です。録音や保存は一切しません。</string>
+    <string name="eq_perm_denied">権限が拒否されました。バーは通常のアニメーションのままです。</string>
+    <string name="section_notif_mode">通知</string>
+    <string name="nm_smart">スマート（重複なし）</string>
+    <string name="nm_smart_desc">システムがすでにポップアップ表示する通知は、アイランドに重ねて表示しません。</string>
+    <string name="nm_island">アイランドのみ</string>
+    <string name="nm_island_desc">すべての通知をアイランドに表示します。二重に表示されないよう、システムのポップアップをオフにしてください。</string>
+    <string name="open_popup_settings">システムのポップアップをオフにする</string>
+    <string name="excluded_apps">除外するアプリ</string>
+    <string name="excluded_apps_desc">アイランドに表示しないアプリ</string>
+    <string name="excluded_count" formatted="true">%1$d 個のアプリを除外中</string>
+    <string name="search_apps">アプリを検索</string>
+    <string name="done">完了</string>
+    <string name="loading">読み込み中…</string>
 </resources>

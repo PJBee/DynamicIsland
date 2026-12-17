@@ -132,4 +132,20 @@
     <string name="perm_autostart">ऑटोस्टार्ट (Xiaomi)</string>
     <string name="perm_autostart_desc">ऑटोस्टार्ट चालू करें ताकि हाल के ऐप्स साफ़ करने के बाद भी ऐप चलता रहे</string>
     <string name="open_btn">खोलें</string>
+    <!-- 1.1 -->
+    <string name="f_real_eq">बार असली आवाज़ के साथ चलें</string>
+    <string name="f_real_eq_desc">म्यूज़िक बार असली बीट के साथ चलते हैं। ऑडियो अनुमति चाहिए; कुछ भी रिकॉर्ड या सेव नहीं होता।</string>
+    <string name="eq_perm_denied">अनुमति नहीं मिली। बार सामान्य एनिमेशन में रहेंगे।</string>
+    <string name="section_notif_mode">सूचनाएँ</string>
+    <string name="nm_smart">स्मार्ट (दोहराव नहीं)</string>
+    <string name="nm_smart_desc">जो सूचनाएँ सिस्टम पहले से पॉप-अप में दिखाता है, वे आइलैंड में दोबारा नहीं दिखेंगी।</string>
+    <string name="nm_island">सिर्फ़ आइलैंड</string>
+    <string name="nm_island_desc">सभी सूचनाएँ आइलैंड में दिखेंगी। सिस्टम पॉप-अप बंद करें ताकि वे दो बार न दिखें।</string>
+    <string name="open_popup_settings">सिस्टम पॉप-अप बंद करें</string>
+    <string name="excluded_apps">बाहर रखे गए ऐप्स</string>
+    <string name="excluded_apps_desc">ऐप्स जो आइलैंड में कभी नहीं दिखेंगे</string>
+    <string name="excluded_count" formatted="true">%1$d ऐप्स बाहर रखे गए</string>
+    <string name="search_apps">ऐप खोजें</string>
+    <string name="done">हो गया</string>
+    <string name="loading">लोड हो रहा है…</string>
 </resources>

@@ -132,4 +132,20 @@
     <string name="perm_autostart">Inicio automático (Xiaomi)</string>
     <string name="perm_autostart_desc">Activa el inicio automático para que la app siga funcionando al limpiar las recientes</string>
     <string name="open_btn">Abrir</string>
+    <!-- 1.1 -->
+    <string name="f_real_eq">Las barras siguen el sonido real</string>
+    <string name="f_real_eq_desc">Las barras de música siguen el ritmo real. Requiere el permiso de audio; no se graba ni se guarda nada.</string>
+    <string name="eq_perm_denied">Permiso denegado. Las barras mantendrán la animación normal.</string>
+    <string name="section_notif_mode">Notificaciones</string>
+    <string name="nm_smart">Inteligente (sin duplicados)</string>
+    <string name="nm_smart_desc">Las notificaciones que el sistema ya muestra como ventana emergente no se repiten en la isla.</string>
+    <string name="nm_island">Solo la isla</string>
+    <string name="nm_island_desc">Todas las notificaciones aparecen en la isla. Desactiva las ventanas emergentes del sistema para que no salgan dos veces.</string>
+    <string name="open_popup_settings">Desactivar ventanas emergentes del sistema</string>
+    <string name="excluded_apps">Apps excluidas</string>
+    <string name="excluded_apps_desc">Apps que nunca aparecerán en la isla</string>
+    <string name="excluded_count" formatted="true">%1$d apps excluidas</string>
+    <string name="search_apps">Buscar apps</string>
+    <string name="done">Listo</string>
+    <string name="loading">Cargando…</string>
 </resources>

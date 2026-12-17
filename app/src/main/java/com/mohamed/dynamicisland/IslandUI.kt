@@ -776,12 +776,29 @@ private fun RoundedImage(img: ImageBitmap?, size: Dp, radius: Dp) {
 
 @Composable
 private fun EqualizerBars(playing: Boolean, color: Color) {
-    val t = rememberInfiniteTransition(label = "eq")
-    val a by t.animateFloat(0.25f, 1f, infiniteRepeatable(tween(420, easing = LinearEasing), RepeatMode.Reverse), label = "a")
-    val b by t.animateFloat(0.25f, 1f, infiniteRepeatable(tween(560, easing = LinearEasing), RepeatMode.Reverse), label = "b")
-    val c by t.animateFloat(0.25f, 1f, infiniteRepeatable(tween(340, easing = LinearEasing), RepeatMode.Reverse), label = "c")
-    val d by t.animateFloat(0.25f, 1f, infiniteRepeatable(tween(480, easing = LinearEasing), RepeatMode.Reverse), label = "d")
-    val hs = if (playing) listOf(a, b, c, d) else listOf(0.25f, 0.25f, 0.25f, 0.25f)
+    val real = playing && AudioVisualizer.active
+    val targets: List<Float> = if (real) {
+        // صوت حقيقي: كل عمود = نطاق ترددات (باص ← حاد)
+        val lv = AudioVisualizer.levels
+        List(AudioVisualizer.BANDS) { i -> 0.12f + 0.88f * lv.getOrElse(i) { 0f } }
+    } else if (playing) {
+        // بدون إذن الصوت: حركة عشوائية ناعمة بدل الحركة المتكررة الثابتة
+        var tick by remember { mutableStateOf(0) }
+        LaunchedEffect(Unit) {
+            while (true) {
+                kotlinx.coroutines.delay(150)
+                tick++
+            }
+        }
+        remember(tick) { List(4) { 0.3f + 0.7f * kotlin.random.Random.nextFloat() } }
+    } else {
+        listOf(0.22f, 0.22f, 0.22f, 0.22f)
+    }
+    val spec = if (real) spring<Float>(dampingRatio = 0.75f, stiffness = 1400f) else spring(dampingRatio = 0.55f, stiffness = 260f)
+    val hs = targets.mapIndexed { i, t ->
+        val v by animateFloatAsState(t, spec, label = "bar$i")
+        v
+    }
     Row(
         Modifier.height(16.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp),

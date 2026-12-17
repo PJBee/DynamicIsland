@@ -132,4 +132,20 @@
     <string name="perm_autostart">自启动（小米）</string>
     <string name="perm_autostart_desc">开启自启动，清理最近任务后应用仍会继续运行</string>
     <string name="open_btn">打开</string>
+    <!-- 1.1 -->
+    <string name="f_real_eq">音柱随真实声音跳动</string>
+    <string name="f_real_eq_desc">音乐音柱跟随真实节拍。需要音频权限；不会录制或保存任何内容。</string>
+    <string name="eq_perm_denied">权限被拒绝。音柱将保持普通动画。</string>
+    <string name="section_notif_mode">通知</string>
+    <string name="nm_smart">智能（不重复）</string>
+    <string name="nm_smart_desc">系统已用弹出窗口显示的通知不会在灵动岛中重复显示。</string>
+    <string name="nm_island">仅灵动岛</string>
+    <string name="nm_island_desc">所有通知都在灵动岛中显示。请关闭系统弹出通知，以免出现两次。</string>
+    <string name="open_popup_settings">关闭系统弹出通知</string>
+    <string name="excluded_apps">排除的应用</string>
+    <string name="excluded_apps_desc">永远不会在灵动岛中显示的应用</string>
+    <string name="excluded_count" formatted="true">已排除 %1$d 个应用</string>
+    <string name="search_apps">搜索应用</string>
+    <string name="done">完成</string>
+    <string name="loading">加载中…</string>
 </resources>
