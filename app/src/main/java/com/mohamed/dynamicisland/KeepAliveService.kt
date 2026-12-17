@@ -59,7 +59,11 @@ class KeepAliveService : Service() {
             .setShowWhen(false)
             .build()
         runCatching {
-            startForeground(ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                startForeground(ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+            } else {
+                startForeground(ID, n)
+            }
         }.onFailure { stopSelf() }
     }
 

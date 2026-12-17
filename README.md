@@ -1,6 +1,6 @@
 # Dynamic Island for Android
 
-An iPhone-style **Dynamic Island** for Android 15 — a live pill around your front camera that shows music, calls, notifications, timers and more, with smooth spring animations.
+An iPhone-style **Dynamic Island** for Android — a live pill around your front camera that shows music, calls, notifications, timers and more, with smooth spring animations.
 
 **⬇️ Download:** https://github.com/mohamed-senna/DynamicIsland/releases/latest
 
@@ -85,7 +85,7 @@ app/src/main/java/com/mohamed/dynamicisland/
 
 ## Requirements
 
-- Android 15 (API 35)
+- Android 10 or newer (some extras need newer versions: Material You colors on 12+, in-app language on 13+)
 - A device with a front camera cutout works best (manual positioning available otherwise)
 
 ## Developer

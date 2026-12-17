@@ -3,6 +3,9 @@ package com.mohamed.dynamicisland
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.PixelFormat
+import android.graphics.Rect
+import android.os.Build
+import android.util.DisplayMetrics
 import android.os.Handler
 import android.os.Looper
 import android.view.Gravity
@@ -75,8 +78,12 @@ class IslandWindow(
         ).apply {
             gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
             // نرسم داخل منطقة فتحة الكاميرا
-            layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
-            fitInsetsTypes = 0
+            layoutInDisplayCutoutMode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+            } else {
+                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) fitInsetsTypes = 0
             softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING
             title = "DynamicIsland"
         }
@@ -149,12 +156,22 @@ class IslandWindow(
             PixelFormat.TRANSLUCENT,
         ).apply {
             gravity = Gravity.TOP or Gravity.START
-            layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+            layoutInDisplayCutoutMode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+            } else {
+                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            }
         }
         t.setOnApplyWindowInsetsListener { _, insets ->
             // نافذة إمكانية الوصول بتبقى فوق شريط الحالة، فبعض الأجهزة عمرها ما بتبلّغها إنه ظاهر.
             // فمنعتبرش الشاشة "ملء شاشة" غير لو شفنا الشريط ظاهر مرة على الأقل (يعني الكشف شغال فعلًا).
-            val raw = insets.isVisible(WindowInsets.Type.statusBars())
+            val raw = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                insets.isVisible(WindowInsets.Type.statusBars())
+            } else {
+                // أندرويد 10: لو شريط الحالة مخفي، المساحة اللي فوق بتبقى صفر
+                @Suppress("DEPRECATION")
+                insets.systemWindowInsetTop > 0
+            }
             if (raw) sawStatusBar = true
             val visible = raw || !sawStatusBar
             if (visible != statusBarVisible) {
@@ -184,10 +201,22 @@ class IslandWindow(
     /** بيحسب مكان وحجم الكبسولة من فتحة الكاميرا (أو من الإعدادات اليدوية). */
     fun updateGeometry() {
         val d = ctx.resources.displayMetrics.density
-        val metrics = wm.currentWindowMetrics
-        val screenW = metrics.bounds.width()
-        val cut = metrics.windowInsets.displayCutout?.boundingRectTop
-            ?: runCatching { ctx.display?.cutout?.boundingRectTop }.getOrNull()
+        val screenW: Int
+        val cut: Rect?
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val metrics = wm.currentWindowMetrics
+            screenW = metrics.bounds.width()
+            cut = metrics.windowInsets.displayCutout?.boundingRectTop
+                ?: runCatching { ctx.display?.cutout?.boundingRectTop }.getOrNull()
+        } else {
+            @Suppress("DEPRECATION")
+            val display = wm.defaultDisplay
+            val dm = DisplayMetrics()
+            @Suppress("DEPRECATION")
+            display.getRealMetrics(dm)
+            screenW = dm.widthPixels
+            cut = runCatching { display.cutout?.boundingRectTop }.getOrNull()
+        }
         val landscape = ctx.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
         val idleW: Float

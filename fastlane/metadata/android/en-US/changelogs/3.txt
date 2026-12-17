@@ -1,0 +1,2 @@
+- Now supports Android 10 and newer (was Android 15 only)
+- On Android 10-12 some extras adapt automatically: in-app language follows the phone, Material You colors need Android 12

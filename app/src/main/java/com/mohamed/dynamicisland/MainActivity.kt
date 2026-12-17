@@ -192,11 +192,17 @@ private fun isA11yEnabled(ctx: Context): Boolean {
 private fun batteryUnrestricted(ctx: Context): Boolean =
     ctx.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(ctx.packageName)
 
-private fun hasBtPerm(ctx: Context): Boolean =
+/** قبل أندرويد 12: إذن البلوتوث القديم بيتمنح لوحده. */
+private fun hasBtPerm(ctx: Context): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
     ctx.checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED
 
-private fun hasPostNotif(ctx: Context): Boolean =
+/** قبل أندرويد 13: إذن الإشعارات مش موجود (ممنوح تلقائيًا). */
+private fun hasPostNotif(ctx: Context): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
     ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+
+/** اختيار لغة التطبيق من جوه موجود من أندرويد 13. */
+private val supportsAppLanguage: Boolean
+    get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
 
 private val isXiaomi: Boolean
     get() = Build.MANUFACTURER.lowercase() in setOf("xiaomi", "redmi", "poco")
@@ -239,6 +245,7 @@ private val Languages = listOf(
 )
 
 private fun currentLanguage(ctx: Context): String {
+    if (!supportsAppLanguage) return ""
     val list = ctx.getSystemService(LocaleManager::class.java).applicationLocales
     if (list.isEmpty) return ""
     val tag = list.get(0).toLanguageTag()
@@ -247,6 +254,7 @@ private fun currentLanguage(ctx: Context): String {
 
 /** تغيير لغة التطبيق بس (Android 13+). الشاشة بتتعمل من جديد لوحدها باللغة الجديدة. */
 private fun setLanguage(ctx: Context, tag: String) {
+    if (!supportsAppLanguage) return
     ctx.getSystemService(LocaleManager::class.java).applicationLocales =
         if (tag.isEmpty()) LocaleList.getEmptyLocaleList() else LocaleList.forLanguageTags(tag)
 }
@@ -362,17 +370,21 @@ private fun HomeTab(tick: Int) {
     PermRow(Icons.Filled.Layers, stringResource(R.string.perm_overlay), stringResource(R.string.perm_overlay_desc), overlayOk) {
         ctx.startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${ctx.packageName}")))
     }
-    PermRow(Icons.Filled.NotificationsActive, stringResource(R.string.perm_post_notif), stringResource(R.string.perm_post_notif_desc), postOk) {
-        postAskedByUser = true
-        postLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        PermRow(Icons.Filled.NotificationsActive, stringResource(R.string.perm_post_notif), stringResource(R.string.perm_post_notif_desc), postOk) {
+            postAskedByUser = true
+            postLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
     }
     PermRow(Icons.Filled.BatteryChargingFull, stringResource(R.string.perm_battery), stringResource(R.string.perm_battery_desc), batteryOk) {
         runCatching {
             ctx.startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${ctx.packageName}")))
         }.onFailure { ctx.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }
     }
-    PermRow(Icons.Filled.Bluetooth, stringResource(R.string.perm_bt), stringResource(R.string.perm_bt_desc), btOk) {
-        btLauncher.launch(Manifest.permission.BLUETOOTH_CONNECT)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        PermRow(Icons.Filled.Bluetooth, stringResource(R.string.perm_bt), stringResource(R.string.perm_bt_desc), btOk) {
+            btLauncher.launch(Manifest.permission.BLUETOOTH_CONNECT)
+        }
     }
 
     if (isXiaomi) {
@@ -384,7 +396,8 @@ private fun HomeTab(tick: Int) {
         ) { openXiaomiAutostart(ctx) }
     }
 
-    if (!listenerOk || !a11yOk) {
+    // «الإعدادات المقيّدة» موجودة من أندرويد 13 بس
+    if ((!listenerOk || !a11yOk) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
         HintCard(Icons.Filled.Warning, stringResource(R.string.restricted_hint)) {
             TextButton(onClick = {
                 ctx.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${ctx.packageName}")))
@@ -676,8 +689,10 @@ private fun StyleTab() {
                 )
             }
         }
-        ToggleRow(null, stringResource(R.string.dynamic_color), IslandSettings.dynamicColor) { IslandSettings.dynamicColor = it }
-        if (!IslandSettings.dynamicColor) {
+        if (supportsDynamicColor) {
+            ToggleRow(null, stringResource(R.string.dynamic_color), IslandSettings.dynamicColor) { IslandSettings.dynamicColor = it }
+        }
+        if (!supportsDynamicColor || !IslandSettings.dynamicColor) {
             LabelRow(stringResource(R.string.app_accent))
             ColorRow(AppAccents, IslandSettings.appAccent) {
                 IslandSettings.appAccent = it
@@ -686,8 +701,8 @@ private fun StyleTab() {
         }
     }
 
-    // ---- اللغة
-    LanguageSection()
+    // ---- اللغة (أندرويد 13+؛ قبل كده التطبيق بيمشي على لغة الموبايل)
+    if (supportsAppLanguage) LanguageSection()
 }
 
 @Composable

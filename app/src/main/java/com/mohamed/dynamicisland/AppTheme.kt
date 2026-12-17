@@ -42,6 +42,10 @@ val IslandBackgrounds = listOf(
     0xFF2A0B0B, // نبيتي
 )
 
+/** ألوان Material You موجودة من أندرويد 12. */
+val supportsDynamicColor: Boolean
+    get() = android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S
+
 @Composable
 fun AppTheme(content: @Composable () -> Unit) {
     val ctx = LocalContext.current
@@ -54,8 +58,8 @@ fun AppTheme(content: @Composable () -> Unit) {
     val accent = Color(IslandSettings.appAccent)
 
     var scheme: ColorScheme = when {
-        IslandSettings.dynamicColor && dark -> dynamicDarkColorScheme(ctx)
-        IslandSettings.dynamicColor -> dynamicLightColorScheme(ctx)
+        supportsDynamicColor && IslandSettings.dynamicColor && dark -> dynamicDarkColorScheme(ctx)
+        supportsDynamicColor && IslandSettings.dynamicColor -> dynamicLightColorScheme(ctx)
         dark -> darkColorScheme(
             primary = accent,
             secondary = accent,

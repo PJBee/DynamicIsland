@@ -7,6 +7,8 @@
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
     <!-- اسم السماعة ونسبة بطاريتها -->
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- أندرويد 10 و11: إذن البلوتوث القديم -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
     <!-- التشغيل الدائم في الخلفية -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />

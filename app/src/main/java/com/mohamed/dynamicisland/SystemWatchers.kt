@@ -14,6 +14,7 @@ import android.hardware.camera2.CameraManager
 import android.media.AudioManager
 import android.media.AudioRecordingConfiguration
 import android.os.BatteryManager
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 
@@ -97,7 +98,11 @@ class SystemWatchers(private val ctx: Context, private val ctl: IslandController
             addAction(Intent.ACTION_USER_PRESENT)
         }
         // بث النظام بيوصل لأي receiver؛ EXPORTED عشان بث البلوتوث (من عملية البلوتوث)
-        ctx.registerReceiver(receiver, f, Context.RECEIVER_EXPORTED)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            ctx.registerReceiver(receiver, f, Context.RECEIVER_EXPORTED)
+        } else {
+            ctx.registerReceiver(receiver, f)
+        }
         runCatching { camera.registerAvailabilityCallback(availability, handler) }
         runCatching { camera.registerTorchCallback(torch, handler) }
         runCatching {
@@ -166,12 +171,20 @@ class SystemWatchers(private val ctx: Context, private val ctl: IslandController
         ctl.postTransient(Island.Ringer(mode), 2_000, false)
     }
 
-    private fun hasBtPerm() =
+    /** قبل أندرويد 12 إذن البلوتوث القديم بيتمنح لوحده. */
+    private fun hasBtPerm() = Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
         ctx.checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED
+
+    private fun deviceOf(i: Intent): BluetoothDevice? =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            i.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice::class.java)
+        } else {
+            @Suppress("DEPRECATION") i.getParcelableExtra<BluetoothDevice>(BluetoothDevice.EXTRA_DEVICE)
+        }
 
     private fun onBt(i: Intent, connected: Boolean) {
         if (!IslandSettings.showBluetooth) return
-        val d = i.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice::class.java) ?: return
+        val d = deviceOf(i) ?: return
         val perm = hasBtPerm()
         val kind = if (!perm) BtKind.Other else when (runCatching { d.bluetoothClass?.majorDeviceClass }.getOrNull()) {
             BluetoothClass.Device.Major.AUDIO_VIDEO -> BtKind.Headphones
@@ -180,7 +193,9 @@ class SystemWatchers(private val ctx: Context, private val ctl: IslandController
         }
         // نعرض السماعات والساعات بس (مش العربية ولا الكمبيوتر)
         if (perm && kind == BtKind.Other) return
-        val name = if (perm) runCatching { d.alias ?: d.name }.getOrNull() else null
+        val name = if (!perm) null else runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) d.alias ?: d.name else d.name
+        }.getOrNull()
         val address = d.address
         if (!connected) btBattery.remove(address)
         // ثانية ونص عشان نلحق نسبة البطارية لو السماعة بتبعتها
@@ -194,7 +209,7 @@ class SystemWatchers(private val ctx: Context, private val ctl: IslandController
     }
 
     private fun onBtBattery(i: Intent) {
-        val d = i.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice::class.java) ?: return
+        val d = deviceOf(i) ?: return
         val level = i.getIntExtra(EXTRA_BT_BATTERY, -1)
         if (level >= 0) btBattery[d.address] = level
     }

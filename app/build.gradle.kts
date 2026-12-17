@@ -12,10 +12,10 @@ android {
 
     defaultConfig {
         applicationId = "com.mohamed.dynamicisland"
-        minSdk = 35          // Android 15 فقط (لتخفيضها: أنزلها لـ 31 وراجع ActivityOptions في IslandController)
+        minSdk = 29          // من أندرويد 10 — كل حاجة أحدث محمية بـ Build.VERSION.SDK_INT
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
     }
 
     // مفتاح التوقيع: بيتعمل مرة واحدة بـ make_release.bat ويتحفظ في keystore.properties (مش بيترفع على GitHub)
@@ -46,6 +46,10 @@ android {
     lint {
         checkReleaseBuilds = false
         abortOnError = false
+        // check_compat.bat: أي استدعاء أحدث من أندرويد 10 من غير حماية = خطأ
+        error += "NewApi"
+        textReport = true
+        textOutput = file("build/reports/lint-compat.txt")
     }
 
     // F-Droid / IzzyOnDroid بيرفضوا الـ APK لو فيه بلوك معلومات المكتبات المشفّر

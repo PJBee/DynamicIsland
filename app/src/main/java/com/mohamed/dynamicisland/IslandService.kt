@@ -8,6 +8,7 @@ import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.ImageDecoder
 import android.net.Uri
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.hardware.display.DisplayManager
@@ -95,8 +96,12 @@ class IslandService : NotificationListenerService() {
 
         // نافذة overlay لازم Context من نوع Window عشان قياسات الشاشة وفتحة الكاميرا تطلع صح
         val display = getSystemService(DisplayManager::class.java).getDisplay(Display.DEFAULT_DISPLAY)
-        windowCtx = createDisplayContext(display)
-            .createWindowContext(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, null)
+        val dc = createDisplayContext(display)
+        windowCtx = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            dc.createWindowContext(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, null)
+        } else {
+            dc
+        }
     }
 
     override fun onListenerConnected() {
@@ -497,11 +502,18 @@ class IslandService : NotificationListenerService() {
         val n = sbn.notification
         val ex = n.extras
 
-        val type = ex.getInt(Notification.EXTRA_CALL_TYPE, 0)
-        val incoming = type == Notification.CallStyle.CALL_TYPE_INCOMING ||
+        // CallStyle موجود من أندرويد 12؛ قبل كده المكالمة الواردة بتيجي بـ fullScreenIntent
+        val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) ex.getInt(Notification.EXTRA_CALL_TYPE, 0) else 0
+        val incoming = type == 2 /* CALL_TYPE_INCOMING */ ||
             (type == 0 && n.fullScreenIntent != null)
 
-        val person = ex.getParcelable(Notification.EXTRA_CALL_PERSON, android.app.Person::class.java)
+        val person: android.app.Person? = when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU ->
+                ex.getParcelable(Notification.EXTRA_CALL_PERSON, android.app.Person::class.java)
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
+                @Suppress("DEPRECATION") ex.getParcelable<android.app.Person>(Notification.EXTRA_CALL_PERSON)
+            else -> null
+        }
         val name = person?.name?.toString()?.takeIf { it.isNotBlank() }
             ?: ex.getCharSequence(Notification.EXTRA_TITLE)?.toString()?.takeIf { it.isNotBlank() }
             ?: appLabel(sbn.packageName)

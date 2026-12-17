@@ -29,4 +29,4 @@
 <li><b>Display over other apps</b>: fallback drawing when Accessibility is off.</li>
 </ul>
 
-<p>Requires Android 15. Made in Egypt.</p>
+<p>Works on Android 10 and newer. Made in Egypt.</p>

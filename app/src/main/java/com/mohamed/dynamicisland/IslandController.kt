@@ -253,10 +253,14 @@ class IslandController(
     /** ضغطة طويلة: لو مقفولة افتحها، لو مفتوحة اقفلها. */
     fun onLongPress() = toggle()
 
-    private fun bgOptions(): Bundle =
-        ActivityOptions.makeBasic()
-            .setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
-            .toBundle()
+    private fun bgOptions(): Bundle? =
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            ActivityOptions.makeBasic()
+                .setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
+                .toBundle()
+        } else {
+            null // قبل أندرويد 14 مفيش القيد ده
+        }
 
     /**
      * أندرويد 14+ بيمنع PendingIntent يفتح Activity من الخلفية إلا لو المُرسِل (إحنا) وافق صراحة.
