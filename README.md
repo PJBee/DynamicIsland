@@ -4,6 +4,9 @@ An iPhone-style **Dynamic Island** for Android 15 — a live pill around your fr
 
 **⬇️ Download:** https://github.com/mohamed-senna/DynamicIsland/releases/latest
 
+[![Get it on GitHub](https://img.shields.io/badge/Get%20it%20on-GitHub-181717?style=for-the-badge&logo=github)](https://github.com/mohamed-senna/DynamicIsland/releases/latest)
+[![Get it on Uptodown](https://img.shields.io/badge/Get%20it%20on-Uptodown-1F8FE0?style=for-the-badge)](https://com-mohamed-dynamicisland.uptodown.com/android)
+
 <p align="center">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg" width="200">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg" width="200">
