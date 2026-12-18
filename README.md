@@ -6,6 +6,7 @@ An iPhone-style **Dynamic Island** for Android — a live pill around your front
 
 [![Get it on GitHub](https://img.shields.io/badge/Get%20it%20on-GitHub-181717?style=for-the-badge&logo=github)](https://github.com/mohamed-senna/DynamicIsland/releases/latest)
 [![Get it on Uptodown](https://img.shields.io/badge/Get%20it%20on-Uptodown-1F8FE0?style=for-the-badge)](https://com-mohamed-dynamicisland.uptodown.com/android)
+[![Get it on Obtainium](https://img.shields.io/badge/Get%20it%20on-Obtainium-7B4BFF?style=for-the-badge)](http://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/mohamed-senna/DynamicIsland)
 
 <p align="center">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg" width="200">
@@ -14,7 +15,7 @@ An iPhone-style **Dynamic Island** for Android — a live pill around your front
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.jpg" width="200">
 </p>
 
-> **Install note:** Google Play Protect may block sideloaded apps that use notification access / accessibility. Install through **Obtainium** or **Droid-ify / F-Droid (IzzyOnDroid repo)**, or temporarily turn off *Play Store → Play Protect → Scan apps with Play Protect*, install, then turn it back on.
+> **Install note:** Google Play Protect may block sideloaded apps that use notification access / accessibility. Install through **Obtainium** (it installs and auto-updates the app straight from GitHub Releases), or temporarily turn off *Play Store → Play Protect → Scan apps with Play Protect*, install, then turn it back on.
 > The app has **no internet permission** — see [PRIVACY.md](PRIVACY.md).
 
 ## Features
