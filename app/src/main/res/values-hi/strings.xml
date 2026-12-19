@@ -148,4 +148,10 @@
     <string name="search_apps">ऐप खोजें</string>
     <string name="done">हो गया</string>
     <string name="loading">लोड हो रहा है…</string>
+    <!-- 1.3 -->
+    <string name="f_unread">बिना पढ़े संदेश और मिस्ड कॉल</string>
+    <string name="f_unread_desc">ऐप आइकन कैमरे के पास तब तक रहते हैं जब तक आप उन्हें पढ़ न लें। देखने के लिए टैप करें।</string>
+    <string name="unread_title">बिना पढ़े</string>
+    <string name="unread_hide">छिपाएँ</string>
+    <string name="unread_missed_call">मिस्ड कॉल</string>
 </resources>

@@ -19,6 +19,20 @@ class IslandAction(
 }
 
 enum class RingerMode { Normal, Vibrate, Silent }
+
+/** تطبيق عنده حاجات مش مقروءة. */
+class UnreadApp(
+    val pkg: String,
+    val appName: String,
+    val icon: ImageBitmap?,
+    val count: Int,
+    val missedCall: Boolean,
+    /** آخر رسالة: "الاسم: النص". */
+    val preview: String,
+    val open: PendingIntent?,
+    /** بصمة كل إشعار (key@postTime) عشان «إخفاء» ميخفيش الرسائل الجديدة اللي بتيجي بعدها. */
+    val ids: Set<String>,
+)
 enum class BtKind { Headphones, Watch, Other }
 
 /** كل "نشاط" ممكن يظهر في الجزيرة. */
@@ -144,6 +158,14 @@ sealed interface Island {
         override val key: String = "ringer"
         override val open: PendingIntent? = null
         override val expandable: Boolean get() = false
+    }
+
+    /** إشعارات مش مقروءة (رسائل/إيميل) ومكالمات فائتة — بتفضل ظاهرة لحد ما تتقرا. */
+    class Unread(val apps: List<UnreadApp>) : Island {
+        override val key: String = "unread"
+        override val open: PendingIntent? = null
+        val total: Int get() = apps.sumOf { it.count }
+        val missedCalls: Int get() = apps.filter { it.missedCall }.sumOf { it.count }
     }
 
     class Unlock : Island {

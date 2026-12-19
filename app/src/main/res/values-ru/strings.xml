@@ -148,4 +148,10 @@
     <string name="search_apps">Поиск приложений</string>
     <string name="done">Готово</string>
     <string name="loading">Загрузка…</string>
+    <!-- 1.3 -->
+    <string name="f_unread">Непрочитанные сообщения и пропущенные звонки</string>
+    <string name="f_unread_desc">Значки приложений остаются рядом с камерой, пока вы их не прочитаете. Нажмите, чтобы посмотреть.</string>
+    <string name="unread_title">Непрочитанные</string>
+    <string name="unread_hide">Скрыть</string>
+    <string name="unread_missed_call">Пропущенный звонок</string>
 </resources>

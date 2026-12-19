@@ -153,6 +153,7 @@ private fun contentHeight(item: Island, replying: Boolean): Dp = when (item) {
     is Island.Progress -> 78.dp
     is Island.Navigation -> 82.dp
     is Island.Torch -> 66.dp
+    is Island.Unread -> 34.dp + 52.dp * minOf(item.apps.size, 4) + 6.dp
     else -> 0.dp
 }
 
@@ -277,6 +278,10 @@ fun IslandRoot(ctl: IslandController, geo: Geometry, onTarget: (Int, Int) -> Uni
 
 @Composable
 private fun CompactContent(item: Island, geo: Geometry, modifier: Modifier) {
+    if (item is Island.Unread) {
+        UnreadCompact(item, geo, modifier)
+        return
+    }
     val rightMax = if (isWideAlert(item)) geo.wing + 28.dp else geo.wing
     Row(
         modifier.padding(horizontal = 12.dp),
@@ -303,6 +308,7 @@ private fun CompactContent(item: Island, geo: Geometry, modifier: Modifier) {
                     SmallIcon(icon, color)
                 }
                 is Island.Unlock -> UnlockIcon()
+                is Island.Unread -> Unit
             }
         }
         Spacer(Modifier.weight(1f))
@@ -343,6 +349,7 @@ private fun CompactContent(item: Island, geo: Geometry, modifier: Modifier) {
                     Text(ringerLabel(item.mode), color = color, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
                 }
                 is Island.Unlock -> Unit
+                is Island.Unread -> Unit
             }
         }
     }
@@ -413,6 +420,7 @@ private fun ExpandedContent(item: Island, ctl: IslandController, geo: Geometry, 
         is Island.Progress -> ProgressExpanded(item, modifier, topPad)
         is Island.Navigation -> NavExpanded(item, modifier, topPad)
         is Island.Torch -> TorchExpanded(item, ctl, modifier, topPad)
+        is Island.Unread -> UnreadExpanded(item, ctl, modifier, topPad)
         else -> Unit
     }
 }
@@ -974,4 +982,123 @@ private fun DrawScope.drawSkip(forward: Boolean, color: Color) {
 private fun Modifier.tap(onClick: () -> Unit): Modifier {
     val source = remember { MutableInteractionSource() }
     return this.clickable(interactionSource = source, indication = null, onClick = onClick)
+}
+
+// ----------------------------------------------------------------- unread
+
+/** أيقونات التطبيقات فوق بعض (زي iOS) + عدد الرسائل. */
+@Composable
+private fun UnreadCompact(u: Island.Unread, geo: Geometry, modifier: Modifier) {
+    val icons = u.apps.take(3)
+    val iconSize = 18.dp
+    val step = 10.dp
+    Row(modifier.padding(horizontal = 9.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.width(iconSize + step * (icons.size - 1)).height(iconSize)) {
+            // الأحدث فوق
+            icons.asReversed().forEachIndexed { revIdx, app ->
+                val i = icons.size - 1 - revIdx
+                Box(
+                    Modifier
+                        .padding(start = step * i)
+                        .size(iconSize)
+                        .clip(CircleShape)
+                        .background(Color.Black)
+                        .border(1.5.dp, Color.Black, CircleShape),
+                ) {
+                    if (app.icon != null) {
+                        Image(app.icon, null, Modifier.fillMaxSize().clip(CircleShape))
+                    } else {
+                        Box(Modifier.fillMaxSize().background(Panel))
+                    }
+                }
+            }
+        }
+        Spacer(Modifier.weight(1f))
+        UnreadBadge(u.total, u.missedCalls > 0)
+    }
+}
+
+/** شارة العدد: حمرا بأيقونة سماعة لو فيه مكالمة فائتة. */
+@Composable
+private fun UnreadBadge(count: Int, missed: Boolean, big: Boolean = false) {
+    val h = if (big) 22.dp else 18.dp
+    Row(
+        Modifier
+            .height(h)
+            .widthIn(min = h)
+            .clip(RoundedCornerShape(50))
+            .background(Red)
+            .padding(horizontal = if (big) 7.dp else 5.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center,
+    ) {
+        if (missed) {
+            Icon(Icons.Filled.Call, null, tint = Color.White, modifier = Modifier.size(if (big) 12.dp else 10.dp))
+            Spacer(Modifier.width(2.dp))
+        }
+        Text(
+            if (count > 99) "99+" else count.toString(),
+            color = Color.White,
+            fontSize = if (big) 12.sp else 10.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+        )
+    }
+}
+
+@Composable
+private fun UnreadExpanded(u: Island.Unread, ctl: IslandController, modifier: Modifier, topPad: Dp) {
+    Column(modifier.padding(start = 14.dp, end = 14.dp, top = topPad, bottom = 6.dp)) {
+        Row(Modifier.fillMaxWidth().height(34.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                stringResource(R.string.unread_title),
+                color = Color.White,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                stringResource(R.string.unread_hide),
+                color = Gray,
+                fontSize = 13.sp,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(50))
+                    .clickable { ctl.hideUnread() }
+                    .padding(horizontal = 10.dp, vertical = 4.dp),
+            )
+        }
+        u.apps.take(4).forEach { app ->
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .height(52.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .clickable { ctl.openUnread(app) }
+                    .padding(horizontal = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                RoundedImage(app.icon, 36.dp, 10.dp)
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        app.appName,
+                        color = Color.White,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        if (app.missedCall && app.preview.isBlank()) stringResource(R.string.unread_missed_call) else app.preview,
+                        color = Color.White.copy(alpha = 0.7f),
+                        fontSize = 12.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                Spacer(Modifier.width(8.dp))
+                UnreadBadge(app.count, app.missedCall, big = true)
+            }
+        }
+    }
 }

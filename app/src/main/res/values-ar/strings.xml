@@ -148,4 +148,10 @@
     <string name="search_apps">ابحث عن تطبيق</string>
     <string name="done">تم</string>
     <string name="loading">جارٍ التحميل…</string>
+    <!-- 1.3 -->
+    <string name="f_unread">الرسائل غير المقروءة والمكالمات الفائتة</string>
+    <string name="f_unread_desc">أيقونات التطبيقات تفضل جنب الكاميرا لحد ما تقرأها. اضغط عشان تشوفها.</string>
+    <string name="unread_title">غير مقروءة</string>
+    <string name="unread_hide">إخفاء</string>
+    <string name="unread_missed_call">مكالمة فائتة</string>
 </resources>

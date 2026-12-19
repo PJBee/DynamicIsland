@@ -148,4 +148,10 @@
     <string name="search_apps">Pesquisar apps</string>
     <string name="done">Concluído</string>
     <string name="loading">Carregando…</string>
+    <!-- 1.3 -->
+    <string name="f_unread">Mensagens não lidas e chamadas perdidas</string>
+    <string name="f_unread_desc">Os ícones dos apps ficam ao lado da câmera até você ler. Toque para ver.</string>
+    <string name="unread_title">Não lidas</string>
+    <string name="unread_hide">Ocultar</string>
+    <string name="unread_missed_call">Chamada perdida</string>
 </resources>

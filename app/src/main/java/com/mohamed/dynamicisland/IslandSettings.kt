@@ -50,6 +50,9 @@ object IslandSettings {
     /** 0 = ذكي (بدون تكرار مع النوافذ المنبثقة)، 1 = كل الإشعارات في الجزيرة. */
     var notifMode by mutableIntStateOf(NOTIF_SMART)
 
+    /** علامات الرسائل غير المقروءة والمكالمات الفائتة جنب الكاميرا. */
+    var showUnread by mutableStateOf(true)
+
     /** تطبيقات مستثناة: مش بتظهر في الجزيرة خالص. */
     var excludedApps by mutableStateOf<Set<String>>(emptySet())
 
@@ -113,6 +116,7 @@ object IslandSettings {
         hideFullscreen = p.getBoolean("hideFullscreen", true)
         notifSeconds = p.getInt("notifSeconds", 5)
         realVisualizer = p.getBoolean("realVisualizer", false)
+        showUnread = p.getBoolean("showUnread", true)
         notifMode = p.getInt("notifMode", NOTIF_SMART)
         excludedApps = p.getStringSet("excludedApps", emptySet())?.toSet() ?: emptySet()
         autoDetect = p.getBoolean("autoDetect", true)
@@ -154,6 +158,7 @@ object IslandSettings {
             ?.putBoolean("hideFullscreen", hideFullscreen)
             ?.putInt("notifSeconds", notifSeconds)
             ?.putBoolean("realVisualizer", realVisualizer)
+            ?.putBoolean("showUnread", showUnread)
             ?.putInt("notifMode", notifMode)
             ?.putStringSet("excludedApps", HashSet(excludedApps))
             ?.putBoolean("autoDetect", autoDetect)

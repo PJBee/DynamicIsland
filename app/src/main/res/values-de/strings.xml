@@ -148,4 +148,10 @@
     <string name="search_apps">Apps suchen</string>
     <string name="done">Fertig</string>
     <string name="loading">Wird geladen…</string>
+    <!-- 1.3 -->
+    <string name="f_unread">Ungelesene Nachrichten &amp; verpasste Anrufe</string>
+    <string name="f_unread_desc">App-Symbole bleiben neben der Kamera, bis du sie gelesen hast. Tippe, um sie zu sehen.</string>
+    <string name="unread_title">Ungelesen</string>
+    <string name="unread_hide">Ausblenden</string>
+    <string name="unread_missed_call">Verpasster Anruf</string>
 </resources>

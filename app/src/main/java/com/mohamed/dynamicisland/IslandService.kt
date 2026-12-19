@@ -120,6 +120,7 @@ class IslandService : NotificationListenerService() {
             }
         }
         refreshMedia()
+        scheduleUnread()
         KeepAliveService.start(this)
     }
 
@@ -176,10 +177,12 @@ class IslandService : NotificationListenerService() {
                     IslandSettings.showPrivacy,
                     IslandSettings.realVisualizer,
                     IslandSettings.excludedApps,
+                    IslandSettings.showUnread,
                 )
             }.collect {
                 refreshMedia()
                 watchers.refresh()
+                scheduleUnread()
             }
         }
     }
@@ -197,6 +200,7 @@ class IslandService : NotificationListenerService() {
         sessions = emptyList()
         settingsJob?.cancel()
         controller.updateMedia(null)
+        controller.updateUnread(null)
         AudioVisualizer.stop()
     }
 
@@ -341,9 +345,11 @@ class IslandService : NotificationListenerService() {
 
     override fun onNotificationPosted(sbn: StatusBarNotification) {
         runCatching { handlePosted(sbn) }
+        scheduleUnread()
     }
 
     override fun onNotificationRemoved(sbn: StatusBarNotification) {
+        scheduleUnread()
         lastText.remove(sbn.key)
         if (controller.call?.key == sbn.key) controller.updateCall(null)
         controller.removeOngoing(sbn.key)
@@ -549,6 +555,83 @@ class IslandService : NotificationListenerService() {
                 open = n.contentIntent,
             ),
         )
+    }
+
+    // --------------------------------------------------------------- unread
+
+    private val unreadTask = Runnable { runCatching { rebuildUnread() } }
+    private val iconCache = HashMap<String, ImageBitmap?>()
+
+    /** تجميع (debounce): التطبيقات بتنزّل كذا إشعار ورا بعض. */
+    private fun scheduleUnread() {
+        mainHandler.removeCallbacks(unreadTask)
+        mainHandler.postDelayed(unreadTask, 350)
+    }
+
+    private fun isMissedCall(n: Notification): Boolean {
+        val ongoing = n.flags and Notification.FLAG_ONGOING_EVENT != 0
+        return n.category == "missed_call" || (n.category == Notification.CATEGORY_CALL && !ongoing)
+    }
+
+    /** رسالة/إيميل/مكالمة فائتة لسه في الستارة = مش مقروءة. */
+    private fun isUnread(sbn: StatusBarNotification): Boolean {
+        if (sbn.packageName == packageName) return false
+        if (IslandSettings.isExcluded(sbn.packageName)) return false
+        if (!sbn.isClearable) return false
+        val n = sbn.notification
+        if (n.flags and (Notification.FLAG_ONGOING_EVENT or Notification.FLAG_FOREGROUND_SERVICE) != 0) {
+            return false
+        }
+        if (n.extras.containsKey(Notification.EXTRA_MEDIA_SESSION)) return false
+        if (isMissedCall(n)) return true
+        return n.category == Notification.CATEGORY_MESSAGE ||
+            n.category == Notification.CATEGORY_EMAIL ||
+            n.category == Notification.CATEGORY_SOCIAL ||
+            n.extras.containsKey(Notification.EXTRA_MESSAGES)
+    }
+
+    private fun messageCount(n: Notification): Int {
+        val msgs = runCatching {
+            @Suppress("DEPRECATION")
+            n.extras.getParcelableArray(Notification.EXTRA_MESSAGES)?.size ?: 0
+        }.getOrDefault(0)
+        return maxOf(1, msgs, n.number)
+    }
+
+    private fun rebuildUnread() {
+        if (!IslandSettings.showUnread || !connected) {
+            controller.updateUnread(null)
+            return
+        }
+        val active = runCatching { activeNotifications }.getOrNull().orEmpty()
+            .filter { isUnread(it) }
+            .sortedByDescending { it.postTime }
+
+        val byPkg = LinkedHashMap<String, MutableList<StatusBarNotification>>()
+        active.forEach { byPkg.getOrPut(it.packageName) { mutableListOf() }.add(it) }
+
+        val apps = byPkg.map { (pkg, list) ->
+            // واتساب وغيره بينزّلوا إشعار ملخّص + إشعار لكل محادثة: نعدّ المحادثات بس
+            val real = list.filter { it.notification.flags and Notification.FLAG_GROUP_SUMMARY == 0 }
+                .ifEmpty { list }
+            val latest = real.first().notification
+            val ex = latest.extras
+            val title = ex.getCharSequence(Notification.EXTRA_TITLE)?.toString().orEmpty()
+            val text = (ex.getCharSequence(Notification.EXTRA_BIG_TEXT) ?: ex.getCharSequence(Notification.EXTRA_TEXT))
+                ?.toString().orEmpty()
+            val missed = real.any { isMissedCall(it.notification) }
+            UnreadApp(
+                pkg = pkg,
+                appName = appLabel(pkg),
+                icon = iconCache.getOrPut(pkg) { appIcon(pkg) },
+                count = real.sumOf { messageCount(it.notification) },
+                missedCall = missed,
+                preview = listOf(title, text).filter { it.isNotBlank() }.joinToString(": "),
+                open = latest.contentIntent,
+                ids = list.map { "${it.key}@${it.postTime}" }.toSet(),
+            )
+        }
+        controller.updateUnread(if (apps.isEmpty()) null else Island.Unread(apps))
     }
 
     // -------------------------------------------------------------- helpers

@@ -47,6 +47,13 @@ class IslandController(
         private set
     val replying: Boolean get() = replyTo != null
 
+    /** الرسائل غير المقروءة والمكالمات الفائتة (أقل أولوية: بتظهر لما مفيش حاجة تانية). */
+    var unread by mutableStateOf<Island.Unread?>(null)
+        private set
+
+    /** اللي المستخدم أخفاه من الجزيرة بس (الإشعار نفسه فاضل في الستارة). */
+    private val hiddenUnread = mutableSetOf<String>()
+
     val shown: Island?
         get() {
             val c = call
@@ -60,7 +67,8 @@ class IslandController(
             o.values.firstOrNull { it is Island.Progress }?.let { return it }
             o.values.firstOrNull { it is Island.Torch }?.let { return it }
             media?.let { return it }
-            return o.values.firstOrNull { it is Island.Privacy }
+            o.values.firstOrNull { it is Island.Privacy }?.let { return it }
+            return unread
         }
 
     private var transientJob: Job? = null
@@ -111,6 +119,36 @@ class IslandController(
             delay(ms)
             if (shown is Island.Media) expanded = false
         }
+    }
+
+    // --------------------------------------------------------------- unread
+
+    fun updateUnread(u: Island.Unread?) {
+        if (u == null) {
+            hiddenUnread.clear()
+            unread = null
+            collapseIfNothing()
+            return
+        }
+        // ننسى المخفي اللي اتشال من الستارة
+        val live = u.apps.flatMap { it.ids }.toSet()
+        hiddenUnread.retainAll(live)
+        val visible = u.apps.filter { app -> !hiddenUnread.containsAll(app.ids) }
+        unread = if (visible.isEmpty()) null else Island.Unread(visible)
+        collapseIfNothing()
+    }
+
+    /** فتح التطبيق (المحادثة) من قائمة غير المقروء. */
+    fun openUnread(app: UnreadApp) {
+        fire(app.open)
+        collapse()
+    }
+
+    /** إخفاء الكل من الجزيرة لحد ما يوصل جديد. */
+    fun hideUnread() {
+        unread?.apps?.forEach { hiddenUnread.addAll(it.ids) }
+        unread = null
+        expanded = false
     }
 
     // ----------------------------------------------------------------- call

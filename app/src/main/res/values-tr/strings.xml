@@ -148,4 +148,10 @@
     <string name="search_apps">Uygulama ara</string>
     <string name="done">Tamam</string>
     <string name="loading">Yükleniyor…</string>
+    <!-- 1.3 -->
+    <string name="f_unread">Okunmamış mesajlar ve cevapsız aramalar</string>
+    <string name="f_unread_desc">Uygulama simgeleri siz okuyana kadar kameranın yanında kalır. Görmek için dokunun.</string>
+    <string name="unread_title">Okunmamış</string>
+    <string name="unread_hide">Gizle</string>
+    <string name="unread_missed_call">Cevapsız arama</string>
 </resources>

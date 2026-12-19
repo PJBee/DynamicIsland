@@ -34,6 +34,7 @@ An iPhone-style **Dynamic Island** for Android — a live pill around your front
 - **Above everything** — draws over the status bar and notification shade.
 - **Album-art colors** — the island takes the color of the current song's cover.
 - **Tap to play/pause** music without expanding.
+- **Unread badges** — app icons of unread messages and missed calls stay by the camera, with a count, until you read them.
 - **Excluded apps** — pick apps that never show in the island.
 - **Smart notifications** — no duplicates with the system pop-ups.
 - **Full size control** — fit the pill exactly to your camera cutout (auto-detect or manual).

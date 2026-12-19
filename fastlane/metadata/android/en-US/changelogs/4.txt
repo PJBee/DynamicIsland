@@ -1,0 +1,2 @@
+- Unread messages and missed calls now stay next to the camera as app icons with a count, until you read them
+- Tap to see the list and open any chat directly, or hide them

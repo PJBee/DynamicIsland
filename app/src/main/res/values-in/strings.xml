@@ -148,4 +148,10 @@
     <string name="search_apps">Cari aplikasi</string>
     <string name="done">Selesai</string>
     <string name="loading">Memuat…</string>
+    <!-- 1.3 -->
+    <string name="f_unread">Pesan belum dibaca &amp; panggilan tak terjawab</string>
+    <string name="f_unread_desc">Ikon aplikasi tetap di samping kamera sampai Anda membacanya. Ketuk untuk melihat.</string>
+    <string name="unread_title">Belum dibaca</string>
+    <string name="unread_hide">Sembunyikan</string>
+    <string name="unread_missed_call">Panggilan tak terjawab</string>
 </resources>

@@ -76,6 +76,7 @@ import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.filled.Block
+import androidx.compose.material.icons.filled.MarkChatUnread
 import androidx.compose.material.icons.filled.Equalizer
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.ChevronRight
@@ -545,6 +546,14 @@ private fun FeaturesTab() {
 
     // ---- الإشعارات: منع التكرار + التطبيقات المستثناة
     SectionTitle(stringResource(R.string.section_notif_mode))
+    SectionCard {
+        ToggleDescRow(
+            Icons.Filled.MarkChatUnread,
+            stringResource(R.string.f_unread),
+            stringResource(R.string.f_unread_desc),
+            IslandSettings.showUnread,
+        ) { IslandSettings.showUnread = it; IslandSettings.save() }
+    }
     SectionCard {
         ModeRow(
             stringResource(R.string.nm_smart),
